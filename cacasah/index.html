@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a24">
+  <title>Mate in 1 — Chess Puzzles</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="chess-engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♞</div>
+      <div>
+        <p class="eyebrow">TACTICAL TRAINING</p>
+        <h1>Worksheet <span>Mate in 1</span></h1>
+        <p class="subtitle">Choose a difficulty and find checkmate in one move.</p>
+      </div>
+    </header>
+
+    <section id="difficulty-screen" class="difficulty-screen" aria-labelledby="difficulty-title">
+      <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+      <h2 id="difficulty-title">Select difficulty</h2>
+      <p class="difficulty-intro">Pick a level to start solving. You can switch levels at any time.</p>
+      <p id="startup-message" class="startup-message" hidden></p>
+      <div class="difficulty-grid">
+        <button id="easy-mode-button" class="difficulty-card easy-card" type="button">
+          <span class="difficulty-tag">EASY</span>
+          <strong>10 worksheet puzzles</strong>
+          <span class="difficulty-description">Both puzzle sheets you uploaded</span>
+          <span class="difficulty-action">Start Easy <span aria-hidden="true">→</span></span>
+        </button>
+        <button id="hard-mode-button" class="difficulty-card hard-card" type="button">
+          <span class="difficulty-tag">HARD</span>
+          <strong>13 existing puzzles</strong>
+          <span class="difficulty-description">The original puzzles already in the program</span>
+          <span class="difficulty-action">Start Hard <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="game-screen" hidden>
+      <div class="game-toolbar">
+        <button id="change-difficulty-button" class="button button-quiet" type="button">← Change difficulty</button>
+        <span id="mode-label" class="mode-label">EASY MODE</span>
+      </div>
+      <section class="game-layout" aria-label="Chess puzzle game">
+        <section class="board-column">
+        <div class="board-topline">
+          <span id="level-label" class="level-label">WARM-UP</span>
+          <span id="puzzle-counter" class="puzzle-counter">Puzzle 1 / 13</span>
+        </div>
+        <div class="board-frame">
+          <div id="chess-board" class="chess-board" role="group" aria-label="Chessboard"></div>
+        </div>
+        <div class="board-legend">
+          <span><i class="legend-dot legal-dot"></i> Legal destination</span>
+          <span><i class="legend-dot selected-dot"></i> Selected square</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR CHALLENGE</p>
+            <h2 id="puzzle-title">Find mate in 1</h2>
+          </div>
+          <div id="mate-badge" class="mate-badge">MATE 1</div>
+        </div>
+
+        <p id="puzzle-description" class="puzzle-description">Find the checkmate in one move.</p>
+
+        <div class="turn-card">
+          <span class="turn-indicator"></span>
+          <span id="turn-text">White to move</span>
+        </div>
+
+        <div class="message-card" aria-live="polite" aria-atomic="true">
+          <p id="feedback-title" class="message-title">Ready when you are</p>
+          <p id="feedback-text" class="message-text">Select one of your pieces. Its legal destinations will be highlighted.</p>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-copy">
+            <span>Progress</span>
+            <strong id="progress-copy">0 / 13 solved</strong>
+          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="button-stack">
+          <button id="hint-button" class="button button-secondary" type="button">Show hint</button>
+          <div class="button-row">
+            <button id="restart-button" class="button button-quiet" type="button">↻ Restart</button>
+            <button id="next-button" class="button button-primary" type="button" disabled>Next puzzle →</button>
+          </div>
+        </div>
+
+        <div id="promotion-picker" class="promotion-picker" hidden>
+          <p>Choose your promotion:</p>
+          <div class="promotion-options">
+            <button type="button" data-promotion="q" aria-label="Promote to queen">♕</button>
+            <button type="button" data-promotion="r" aria-label="Promote to rook">♖</button>
+            <button type="button" data-promotion="b" aria-label="Promote to bishop">♗</button>
+            <button type="button" data-promotion="n" aria-label="Promote to knight">♘</button>
+          </div>
+        </div>
+      </aside>
+      </section>
+    </section>
+
+    <footer id="footer-note" class="footer-note">
+      <span>♟</span> Choose a difficulty to begin · Legal moves only · White is always at the bottom
+    </footer>
+  </main>
+
+  <div id="result-overlay" class="result-overlay" hidden>
+    <section class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div id="result-symbol" class="result-symbol">♛</div>
+      <p id="result-kicker" class="eyebrow">PUZZLE RESULT</p>
+      <h2 id="result-title">Correct!</h2>
+      <p id="result-description" class="result-description">You found checkmate.</p>
+      <button id="result-button" class="button button-primary result-button" type="button">Continue</button>
+    </section>
+  </div>
+
+  <div id="wheel-overlay" class="result-overlay wheel-overlay" hidden>
+    <section class="result-dialog wheel-dialog" role="dialog" aria-modal="true" aria-labelledby="wheel-title">
+      <p id="wheel-kicker" class="eyebrow">BONUS GRAMMAR ROUND</p>
+      <h2 id="wheel-title">Învârte roata întrebărilor!</h2>
+      <p id="wheel-instructions" class="result-description wheel-instructions">O mutare greșită îți aduce o întrebare de gramatică. Apasă pe roată pentru a extrage una.</p>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div id="question-wheel" class="question-wheel" role="img" aria-label="Roată cu 20 de întrebări de gramatică română">
+          <div id="wheel-labels" class="wheel-labels" aria-hidden="true"></div>
+          <span class="wheel-center" aria-hidden="true">?</span>
+        </div>
+      </div>
+      <button id="spin-wheel-button" class="button button-primary result-button" type="button">🎡 Învârte roata</button>
+      <section id="wheel-question-panel" class="wheel-question-panel" hidden aria-live="polite">
+        <h3 id="wheel-question" class="wheel-question"></h3>
+        <div id="wheel-answers" class="wheel-answers"></div>
+        <p id="wheel-answer-feedback" class="wheel-answer-feedback"></p>
+        <button id="wheel-continue-button" class="button button-primary result-button" type="button" hidden>Înapoi la puzzle</button>
+      </section>
+    </section>
+  </div>
+</body>
+</html>
